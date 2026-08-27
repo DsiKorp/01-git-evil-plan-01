@@ -22,6 +22,7 @@ const CITIES = {
 
 // Base de lanzamiento del villano (isla secreta a mitad del Atlántico, claro)
 const ORIGIN = { lat: 25.0, lon: -80.0 };
+const ORIGIN2 = { lat: 25.0, lon: -80.0 };
 
 // ---- Constantes ajustables ----
 const MISSILE_DURATION_BASE_MS = 10000;   // tiempo mínimo de vuelo
