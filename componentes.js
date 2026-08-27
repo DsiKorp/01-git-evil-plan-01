@@ -10,7 +10,7 @@
       return Array.from(nodeList);
     }
   };
- 
+
   // src/utils.ts
   var createElement = (html) => {
     const domParser = new DOMParser();
@@ -52,7 +52,7 @@
   var toCssName = (name) => {
     return name.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
   };
- 
+
   // src/ElementSelector.ts
   var ElementSelector = class extends Base {
     overlayElement;
@@ -112,7 +112,7 @@
       return null;
     }
   };
- 
+
   // src/SelectorGenerator.ts
   var SelectorGenerator = class {
     generate(element) {
@@ -187,7 +187,7 @@
       console.log("  elements:", Array.from(elements));
     }
   };
- 
+
   // src/vcbCss.ts
   var vcbCss = new Promise((resolve) => {
     setTimeout(() => {
@@ -198,7 +198,7 @@
       }
     });
   });
- 
+
   // src/vcbHtml.ts
   var vcbHtml = new Promise((resolve) => {
     setTimeout(() => {
@@ -209,7 +209,7 @@
       }
     });
   });
- 
+
   // src/Change.ts
   var Change = class {
     selector;
@@ -220,7 +220,7 @@
       Object.assign(this, options);
     }
   };
- 
+
   // src/PropertyEditor.ts
   var PropertyEditor = class extends Base {
     onPropertyChanged;
@@ -281,7 +281,7 @@
       }
     };
   };
- 
+
   // src/JsGenerator.ts
   var JsGenerator = class {
     // Example:
@@ -308,7 +308,7 @@
       return lines.join("\r\n");
     }
   };
- 
+
   // src/ChangeViewer.ts
   var ChangeViewer = class extends Base {
     btnGenerate;
@@ -367,7 +367,7 @@
       this.txtResult.innerHTML = js;
     };
   };
- 
+
   // src/App.ts
   var App = class extends Base {
     // Injection
@@ -651,7 +651,7 @@
       }));
     };
   };
- 
+
   // src/index.ts
   console.log("VCB v0.0.0");
   var run = async () => {
