@@ -1,4 +1,6 @@
 git config --global -e
+
+editor = code --wait
 git status -s       short
 git log -p          mas detalle
 git log --stat             
@@ -11,4 +13,11 @@ git log --pretty=format:'%h - %an, %ar : %s'
 git config --global alias.s "status -s"
 git config --global alias.lg "log --oneline --graph --all --decorate"
 git config --global alias.lgf "git log --pretty=format:'%h - %an, %ar : %s'"
+
+git diff
+git diff --staged
+
+git reset --soft HEAD^ deshace el último commit realizado, 
+pero conserva todos tus cambios intactos y listos en el Staging Area (preparados para hacer un nuevo commit).
+git reset --soft HEAD^
 
