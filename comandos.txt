@@ -1,5 +1,5 @@
 git config --global -e
-code --wait
+editor = code --wait
 git status -s       short
 git log -p          mas detalle
 git log --stat             
@@ -17,56 +17,7 @@ git diff
 git diff --staged
 git diff --stat qa..feature/CAHD-10791-jd
 
------------------------
- .gitignore                                                             |   7 +++++++
-libs/bdb-faw/src/lib/models/environment.model.ts                       |  23 +++++++++++++++++++++++
-apps/bbog-cd-card-activation-lib/src/environments/environment.prod.ts  |  24 ++++++++++++++++--------
-apps/bbog-cd-card-activation-lib/src/environments/environment.qa.ts    |  24 ++++++++++++++++--------
-apps/bbog-cd-card-activation-lib/src/environments/environment.ts       |  25 +++++++++++++++++--------
-libs/bdb-faw/package.json                                              |   6 +++---
 
- libs/bdb-faw/src/lib/providers/environment/environment.service.ts      |  21 +++++++++++++++------
-
-
- apps/bbog-cd-card-activation-lib/src/app/app.component.html            |  18 +++++-------------
- apps/bbog-cd-card-activation-lib/src/app/app.module.ts                 |  14 +++++++-------
- libs/bdb-faw/src/lib/providers/index.ts                                |   2 +-
- libs/bdb-faw/src/lib/providers/interceptor/interceptor.service.spec.ts |   8 ++++----
- libs/bdb-faw/src/lib/providers/interceptor/interceptor.service.ts      |  35 +++++++++++++++++++++++------------
- libs/bdb-faw/src/lib/providers/properties.ts                           |  30 +++++++++---------------------
- libs/bdb-faw/src/lib/providers/sandbox-v2/sandbox-v2.service.spec.ts   |  10 +++++-----
- libs/bdb-faw/src/lib/providers/sandbox-v2/sandbox-v2.service.ts        |  82 ----------------------------------------------------------------------------------
- libs/bdb-faw/src/lib/providers/sandbox-v2/sandbox-v4.service.ts        | 125 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- package.json 
-
-
-
-
-
-
-
-
-
-
-
------------------------------
-git diff qa..feature/CAHD-10791-jd -- .gitignore
-git diff qa..feature/CAHD-10791-jd -- package.json
-git diff qa..feature/CAHD-10791-jd -- src/app/app.component.ts
-git diff qa..feature/CAHD-10791-jd -- src/app/modules/activation-flow/activation-flow.module.ts
-git diff qa..feature/CAHD-10791-jd -- src/app/modules/activation-flow/assisted-activation.module.ts
-git diff qa..feature/CAHD-10791-jd -- src/app/shared/models/environment.model.ts
-git diff qa..feature/CAHD-10791-jd -- src/app/shared/services/crypto/crypto.service.ts
-git diff qa..feature/CAHD-10791-jd -- src/app/shared/services/environment/environment.service.ts
-git diff qa..feature/CAHD-10791-jd -- src/app/shared/services/gtm/gtm.service.ts
-git diff qa..feature/CAHD-10791-jd -- src/app/shared/services/interceptors/sandbox/interceptor.service.ts
-git diff qa..feature/CAHD-10791-jd -- src/app/shared/services/rsa/rsa.service.ts
-git diff qa..feature/CAHD-10791-jd -- src/app/shared/services/sandbox-v4/sandbox-v4.service.spec.ts
-git diff qa..feature/CAHD-10791-jd -- src/app/shared/services/sandbox-v4/sandbox-v4.service.ts
-git diff qa..feature/CAHD-10791-jd -- src/app/shared/services/utils/utils.service.ts
-git diff qa..feature/CAHD-10791-jd -- src/environments/environment.prod.ts
-git diff qa..feature/CAHD-10791-jd -- src/environments/environment.qa.ts
-git diff qa..feature/CAHD-10791-jd -- src/environments/environment.stg.ts
-git diff qa..feature/CAHD-10791-jd -- src/environments/environment.ts
-git diff qa..feature/CAHD-10791-jd -- src/environments/servicesPaths.ts
-git diff qa..feature/CAHD-10791-jd -- src/main.ts
+git reset --soft HEAD^ deshace el último commit realizado, 
+pero conserva todos tus cambios intactos y listos en el Staging Area (preparados para hacer un nuevo commit).
+git reset --soft HEAD^
