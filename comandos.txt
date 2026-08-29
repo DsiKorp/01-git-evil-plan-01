@@ -1,5 +1,7 @@
 git config --global -e
 editor = code --wait
+git restore .
+git reset --hard
 git status -s       short
 git log -p          mas detalle
 git log --stat             
@@ -17,7 +19,18 @@ git diff
 git diff --staged
 git diff --stat qa..feature/CAHD-10791-jd
 
-
+Viajar al pasado:
 git reset --soft HEAD^ deshace el último commit realizado, 
 pero conserva todos tus cambios intactos y listos en el Staging Area (preparados para hacer un nuevo commit).
 git reset --soft HEAD^
+git reset --mixed 1c05989
+git reset --hard 1c05989
+git reset --hard 43f8700^               restaura al commit anterior ^
+
+Viajar al futuro:
+git reflog                Orden chronologico inverso
+git reset --hard 2449454
+
+git mv planes/salvar-mundo.md planes/destruir-mundo.md
+git log planes/robo-banco-metropolis.md
+git reset --hard b5e4393
