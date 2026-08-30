@@ -2,7 +2,7 @@ git config --global -e
 editor = code --wait
 git restore .
 git reset --hard
-git status -s       short
+git status -sb       short
 git log -p          mas detalle
 git log --stat             
 git log -2        
@@ -34,3 +34,9 @@ git reset --hard 2449454
 git mv planes/salvar-mundo.md planes/destruir-mundo.md
 git log planes/robo-banco-metropolis.md
 git reset --hard b5e4393
+
+git branch -d rama-villanos
+
+git tag primer-tag
+git show primer-tag   o hash de commit, muestra los cambos de ese commit
+ git tag -a v0.1.0 42ca805 -m "Versión 0.1.0 - Pre-Tamal"
