@@ -39,4 +39,10 @@ git branch -d rama-villanos
 
 git tag primer-tag
 git show primer-tag   o hash de commit, muestra los cambos de ese commit
- git tag -a v0.1.0 42ca805 -m "Versión 0.1.0 - Pre-Tamal"
+git tag -a v1.0.0 -m "Versión 1.0.0 - Tamal"
+git tag -a v0.1.0 42ca805 -m "Versión 0.1.0 - Pre-Tamal"
+
+git merge --abort
+
+git stash push -u -m "wip: base mar rojo"
+git stash list
