@@ -23,6 +23,7 @@ Viajar al pasado:
 git reset --soft HEAD^ deshace el último commit realizado, 
 pero conserva todos tus cambios intactos y listos en el Staging Area (preparados para hacer un nuevo commit).
 git reset --soft HEAD^
+git push origin main --force-with-lease
 git reset --mixed 1c05989
 git reset --hard 1c05989
 git reset --hard 43f8700^               restaura al commit anterior ^
@@ -41,8 +42,47 @@ git tag primer-tag
 git show primer-tag   o hash de commit, muestra los cambos de ese commit
 git tag -a v1.0.0 -m "Versión 1.0.0 - Tamal"
 git tag -a v0.1.0 42ca805 -m "Versión 0.1.0 - Pre-Tamal"
+git push --tags
 
 git merge --abort
 
 git stash push -u -m "wip: base mar rojo"
 git stash list
+
+git show stash@{2}
+git stash show stash@{2}
+git stash apply stash@{2}
+git stash drop stash@{2}
+git stash drop
+git stash clear
+
+# Bloque 1: Iniciar el rebase con la rama remota
+git switch plan-omega
+git fetch origin
+git rebase origin/main
+
+# Bloque 2: Diagnóstico y resolución de conflictos
+git status
+# Resolver los archivos en conflicto
+git add archivo-en-conflicto.md
+git rebase --continue
+
+# Bloque 3: Cancelar la operación en caso de emergencia
+git rebase --abort
+
+## Rebase para abrir los últimos 4 commits
+git rebase -i HEAD~5
+
+* **pick:** conserva el commit tal cual, ignoralo.
+* **reword:** conserva los cambios pero permite reescribir el mensaje.
+* **edit:** detiene el rebase en ese commit para modificar su contenido.
+* **squash:** funde el commit con el anterior y permite combinar los mensajes.
+* **fixup:** funde el commit con el anterior y descarta su mensaje.
+* **drop:** elimina el commit por completo.
+
+Fast-forward:
+git switch nuevos-planes
+git rebase main
+git switch main
+git merge nuevos-planes        
+
