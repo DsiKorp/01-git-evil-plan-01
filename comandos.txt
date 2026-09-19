@@ -86,3 +86,7 @@ git rebase main
 git switch main
 git merge nuevos-planes        
 
+git config --global pull.ff only
+git config --global pull.rebase true
+
+git rebase origin/main
