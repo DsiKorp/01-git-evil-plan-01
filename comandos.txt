@@ -45,16 +45,19 @@ git tag -a v0.1.0 42ca805 -m "Versión 0.1.0 - Pre-Tamal"
 git push --tags
 
 git merge --abort
+#######################################################
 -u untrack - wip work in progress
 git stash push -u -m "wip: base mar rojo"
 git stash list
-
+#######################################################
 git show stash@{2}
 git stash show stash@{2}
+git stash pop
 git stash apply stash@{2}
 git stash drop stash@{2}
 git stash drop
 git stash clear
+#######################################################
 
 # Bloque 1: Iniciar el rebase con la rama remota
 git switch plan-omega
