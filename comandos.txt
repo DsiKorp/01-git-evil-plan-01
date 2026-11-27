@@ -45,7 +45,7 @@ git tag -a v0.1.0 42ca805 -m "Versión 0.1.0 - Pre-Tamal"
 git push --tags
 
 git merge --abort
-
+-u untrack - wip work in progress
 git stash push -u -m "wip: base mar rojo"
 git stash list
 
